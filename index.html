@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIPAKAR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="loginView">
+    <header class="lv-header">
+      <div class="lv-wrap">
+        <a class="lv-brand" href="#">
+          <!-- Logo: kotak "SIP" seperti ikon aplikasi. Ganti dengan <img src="..."> bila punya logo kampus -->
+          <span class="lv-logo" aria-hidden="true">SIP</span>
+          <span>
+            <b>SIPAKAR</b>
+            <small>Sistem Informasi Penilaian dan Analisis Ketercapaian Pembelajaran</small>
+          </span>
+        </a>
+        <nav class="lv-nav" aria-label="Menu utama">
+          <a href="#" class="active">Beranda</a>
+          <a href="#">Panduan</a>
+          <a href="#">FAQ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="lv-main">
+      <div class="lv-wrap">
+        <div class="lv-grid">
+
+          <div class="lv-hero">
+            <h1>Selamat Datang di <span>SIPAKAR</span></h1>
+            <div class="lv-tag">Sistematis, Transparan, Objektif</div>
+            <p class="lv-lead">Layanan terintegrasi untuk penilaian dan analisis ketercapaian pembelajaran berbasis Outcome-Based Education (OBE).</p>
+            <p class="lv-desc">Pantau CPL, CPMK, dan Sub-CPMK, kelola nilai mahasiswa, hingga laporan ketercapaian pembelajaran dalam satu platform. SIPAKAR membantu dosen, mahasiswa, dan pengelola program studi mewujudkan penilaian yang transparan, berkualitas, serta mendukung perbaikan pembelajaran yang berkelanjutan.</p>
+
+            <div class="lv-badges">
+              <div class="lv-badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>Lebih Valid</div>
+              <div class="lv-badge"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Reliabilitas</div>
+              <div class="lv-badge"><svg viewBox="0 0 24 24"><path d="M2 9.5 12 5l10 4.5L12 14z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9.5V15"/></svg>Berdampak terhadap Pendidikan</div>
+            </div>
+          </div>
+
+          <div class="lv-card">
+            <h2>Masuk Ke Akun Anda</h2>
+
+            <div class="lv-info">
+              <i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></i>
+              <div>
+                <b>Gunakan Akun SIPAKAR</b>
+                <p>Masukkan <strong>username</strong> dan <strong>password</strong> yang diberikan oleh Admin Program Studi untuk masuk ke aplikasi.</p>
+              </div>
+            </div>
+
+            <form id="loginForm" autocomplete="on" novalidate>
+              <div class="lv-field">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" autocomplete="username" placeholder="Masukkan username" required>
+              </div>
+              <div class="lv-field">
+                <label for="password">Password</label>
+                <div class="lv-pass">
+                  <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+                  <button type="button" id="togglePassword" aria-label="Tampilkan atau sembunyikan password"
+                    onclick="var p=document.getElementById('password');var s=p.type==='password';p.type=s?'text':'password';this.textContent=s?'Sembunyi':'Lihat';">Lihat</button>
+                </div>
+              </div>
+              <button id="loginButton" type="submit">Masuk ke Aplikasi</button>
+              <div id="loginMessage" role="alert" aria-live="polite"></div>
+            </form>
+
+            <a class="lv-link" href="#" onclick="document.getElementById('loginMessage').textContent='Lupa password? Hubungi Admin Program Studi untuk mereset akun Anda.';return false;">Lupa Kata Sandi?</a>
+
+            <div class="lv-foot">Belum punya akun? Hubungi Admin Program Studi.</div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand"><span class="brand-mark small">OBE</span><div><b>OBE System</b><small>Academic Assessment</small></div></div>
+      <nav id="sideMenu"></nav>
+      <div class="side-bottom">
+        <button class="nav-item" id="changePasswordBtn">♙ &nbsp; Ubah Password</button>
+        <button class="nav-item logout" id="logoutBtn">⇥ &nbsp; Keluar</button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button id="menuToggle" class="icon-btn" aria-label="Buka menu">☰</button>
+        <div><span class="eyebrow">PROGRAM STUDI</span><strong>Penilaian Outcome-Based Education</strong></div>
+        <div class="user-chip"><span id="userInitial" class="avatar">A</span><span><b id="userName">Pengguna</b><small id="userRole">ADMIN</small></span></div>
+      </header>
+      <section class="content">
+        <div class="welcome-row"><div><p class="eyebrow">OVERVIEW</p><h1 id="pageTitle">Dashboard</h1><p class="muted" id="welcomeText">Selamat datang.</p></div><div class="date-chip" id="todayLabel"></div></div>
+        <div id="dashboardContent"></div>
+        <div id="modulePlaceholder" class="panel hidden"><div class="empty-icon">▦</div><h3 id="moduleTitle">Modul</h3><p class="muted">Modul ini belum diaktifkan pada paket fondasi. Silakan gunakan menu yang sudah tersedia atau lanjutkan pengembangan modul berikutnya.</p></div>
+        <section id="moduleWorkspace" class="hidden"></section>
+        <section id="accountManagement" class="hidden">
+          <div class="panel account-create-panel">
+            <div class="section-heading"><div><h3>Tambah Akun Pengguna</h3><p class="muted">Buat akun dan tentukan role Admin, Ketua Prodi, UPM, Dosen, atau Mahasiswa.</p></div><span class="section-symbol">＋</span></div>
+            <form id="accountForm" class="account-form">
+              <div class="form-grid">
+                <div><label>Username</label><input id="newUsername" required minlength="4" maxlength="40" placeholder="contoh: dosen01"></div>
+                <div><label>Nama lengkap</label><input id="newName" required placeholder="Nama pengguna"></div>
+                <div><label>Email</label><input id="newEmail" type="email" required placeholder="nama@kampus.ac.id"></div>
+                <div><label>Role pengguna</label><select id="newRole" required><option value="">Pilih role</option></select></div>
+                <div><label>RefID (opsional)</label><input id="newRefId" placeholder="DosenID atau MahasiswaID"></div>
+                <div><label>Password awal (minimal 12 karakter)</label><input id="newUserPassword" type="password" minlength="12" required></div>
+              </div>
+              <div id="accountFormMessage" class="message"></div>
+              <button class="primary-btn form-submit" type="submit">Buat Akun Pengguna</button>
+            </form>
+          </div>
+          <div class="panel account-list-panel">
+            <div class="section-heading"><div><h3>Daftar Akun dan Pengaturan Role</h3><p class="muted">Ubah role atau status akun, lalu simpan perubahan per pengguna. PJMK/anggota Tim Dosen ditentukan melalui menu Penugasan Tim Dosen.</p></div><button id="refreshAccounts" class="secondary-btn" type="button">↻ Muat ulang</button></div>
+            <div id="accountsTableWrap" class="table-wrap"><p class="muted">Memuat akun...</p></div>
+          </div>
+        </section>
+      </section>
+      <footer>© <span id="year"></span> Sistem Informasi Penilaian OBE</footer>
+    </main>
+  </div>
+
+  <div id="passwordModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><h3>Ubah Password</h3><button id="closePassword" class="icon-btn">×</button></div>
+      <form id="passwordForm">
+        <label>Password lama</label><input id="oldPassword" type="password" required>
+        <label>Password baru (minimal 12 karakter)</label><input id="newPassword" type="password" minlength="12" required>
+        <label>Ulangi password baru</label><input id="confirmPassword" type="password" minlength="12" required>
+        <div id="passwordMessage" class="message"></div>
+        <button class="primary-btn" type="submit">Simpan Password</button>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
